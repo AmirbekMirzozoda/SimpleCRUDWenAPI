@@ -1,4 +1,6 @@
+using Microsoft.Extensions.Options;
 using WebAPI.Data;
+using WebAPI.Models;
 using WebAPI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +13,10 @@ builder.Services.AddScoped<ApplicationDbContext>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.Configure<MyApplicationConfig>(builder.Configuration.GetSection("MyApplicationConfigs"));
+builder.Services.AddSingleton(resolver =>
+    resolver.GetRequiredService<IOptions<MyApplicationConfig>>().Value);
+
 
 var app = builder.Build();
 

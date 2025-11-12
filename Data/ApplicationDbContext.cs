@@ -1,12 +1,17 @@
 ﻿using Npgsql;
+using WebAPI.Models;
 
 namespace WebAPI.Data;
 
-public class ApplicationDbContext
+public class ApplicationDbContext(MyApplicationConfig config)
 {
-    private readonly string _connectionString ="Host=localhost;Port=5432;Database=mini_shop;User Id=postgres;Password=postgres;";
     public NpgsqlConnection Connection()
     {
-        return new NpgsqlConnection(_connectionString);
+        return new NpgsqlConnection(config.DbConnectionString);
+    }
+    
+    public NpgsqlConnection GetTestConnection()
+    {
+        return new NpgsqlConnection(config.TestDbConnectionString);
     }
 }
